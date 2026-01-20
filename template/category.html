@@ -1,0 +1,37 @@
+{% extends "home.html" %}
+
+{% block content %}
+<h1>Category: {{category_name}}</h1>
+
+{% for article in articles %}
+  
+            <div class="jumbotron jumbotron-fluid text-white rounded bg-dark mb-5" 
+                 style="background-image: url('{{ article.image.url }}'); background-size: cover; background-blend-mode: overlay;">
+                <div class="container">
+                    <h1 class="display-3 font-weight-bold"> <a href="{% url 'article_view' slug=article.slug %}" style="text-decoration: none; color:white;">  {{ article.title }}</a></h1>
+                    <h5 class="text-warning font-italic">Category: {{ article.category }}</h5>
+                    <p class="lead">{{ article.short_description }}</p>
+                    <a href="#" class="btn btn-warning btn-lg font-weight-bold">Continue reading...</a>
+                </div>
+            </div>
+{% comment %} 
+    <h2><a href="{% url 'article_view' slug=article.slug %}" style="text-decoration: none; ">{{ article.title }}</a></h2>
+    <p>{{ article.short_description }}</p> {% endcomment %}
+    
+{% endfor %}
+
+<h1>Recent Articles</h1>
+       <div class="col-md-8 blog-main">
+                {% for i in articles_not_trending %}
+                    <div class="blog-post mb-4">
+                        <h2 class="h4 font-weight-bold"><a href="{% url 'article_view' slug=i.slug %}" class="">{{ i.title }}</a></h2>
+                        <p class="text-muted small">{{ i.updated_at }} | {{ i.author }}</p>
+                        <p class="card-text">{{ i.short_description }}</p>
+                        <a href="#" class="btn btn-sm btn-warning">Read More</a>
+                    </div>
+                {% endfor %}
+            </div>
+
+{% endblock content %}
+
+

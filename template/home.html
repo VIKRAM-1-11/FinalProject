@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VKK NEWS</title>
+    <link href="https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container">
+    {% comment %} "container-fluid px-4" {% endcomment %}
+
+    <!-- Header -->
+    <header class="blog-header py-3 mb-4 border-bottom">
+        <div class="row flex-nowrap justify-content-between align-items-center">
+            <div class="col-8">
+                <a class="blog-header-logo text-dark display-4 font-weight-bold" href="/">VKK NEWS</a>
+            </div>
+           
+            <div class="col-4 d-flex justify-content-end align-items-center">
+                 {% if user.is_authenticated%}
+                     <p class="m-3">{{user}}</p>
+                     <a class="btn btn-sm btn-warning mr-2" href="{% url "logout"%}">Logout</a>
+
+                 {% else %}
+                <a class="btn btn-sm btn-warning mr-2" href="{% url "login"%}">Login</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url "register"%}">Register</a>
+                {% endif%}
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- Navbar / Categories -->
+    <div class="nav-scroller py-1 mb-4 border-bottom">
+        <nav class="nav d-flex justify-content-between">
+            {% for category in categories %}
+                <a class="p-2 text-muted" href="{% url 'category_view' category.category %}">{{ category.category }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+{% block content %}
+    <!-- Featured Article -->
+    {% for article in articles %}
+        {% if forloop.first %}
+            <div class="jumbotron jumbotron-fluid text-white rounded bg-dark mb-5" 
+                 style="background-image: url('{{ article.image.url }}'); background-size: cover; background-blend-mode: overlay;">
+                <div class="container">
+                    <h1 class="display-3 font-weight-bold"> <a href="article/{{article.slug}}" style="text-decoration: none; color:white;">  {{ article.title }}</a></h1>
+                    <h5 class="text-warning font-italic">Category: {{ article.category }}</h5>
+                    <p class="lead">{{ article.short_description }}</p>
+                    <a href="article/{{article.slug}}" style="text-decoration: none; " class="btn btn-warning btn-lg font-weight-bold"> Continue reading...</a>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <!-- Trending Articles -->
+    <h2 class="mb-4">Trending Articles</h2>
+    <div class="row mb-5">
+        {% for article in articles %}
+            {% if not forloop.first %}
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <h3 class="card-title font-weight-bold"> <a href="article/{{article.slug}}" style="text-decoration: none; ">{{ article.title }}</a></h3>
+                            <p class="card-subtitle mb-2 text-muted small">{{ article.updated_at }} | {{ article.author }}</p>
+                            <p class="card-text">{{ article.short_description }}</p>
+                            <a href="#" class="btn btn-sm btn-outline-warning">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Main Content / Recent Articles -->
+    <main role="main" class="container p-0">
+        <h2 class="mb-4">Recent Articles</h2>
+        <div class="row">
+            <div class="col-md-8 blog-main">
+                {% for i in articles_not_trending %}
+                    <div class="blog-post mb-4">
+                        <h2 class="h4 font-weight-bold"><a href="article/{{i.slug}}" style="text-decoration: none; ">{{ i.title }}</a></h2>
+                        <p class="text-muted small">{{ i.updated_at }} | {{ i.author }}</p>
+                        <p class="card-text">{{ i.short_description }}</p>
+                        <a href="#" class="btn btn-sm btn-warning">Read More</a>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="col-md-4 blog-sidebar">
+                <div class="p-3 mb-3 bg-light rounded shadow-sm">
+                    <h4 class="font-italic">About</h4>
+                    <p class="mb-0">Welcome to a hub for insight and analysis on the forces shaping our future. We are dedicated to providing clear, well-researched articles that explore the latest trends in technology, culture, and society.</p>
+                </div>
+
+                <div class="p-3 mb-3 bg-light rounded shadow-sm">
+                    <h4 class="font-italic">Follow Us</h4>
+                    <ol class="list-unstyled">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="www.linkedin.com/in/suriya-python-developer">LinkedIn</a></li>
+                    </ol>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+</div>
+{% endblock content %}
+<!-- Footer -->
+<footer class="blog-footer mt-5 py-3 border-top text-center">
+    <p>vkk articles &copy; <a href="#">Designed by vikram</a></p>
+</footer>
+
+</body>
+</html>

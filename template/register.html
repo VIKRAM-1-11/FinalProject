@@ -1,0 +1,36 @@
+ {% extends "home.html" %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+<h1 style="text-align:center">Register</h1> 
+<form action="{%url "register" %}" method="POST" style="width: 500px; margin:auto;">
+    {% csrf_token %}
+    {{form|crispy}}
+    <button  style="
+    background: linear-gradient(135deg, #4a90e2, #007aff);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
+    transition: all 0.3s ease;
+    width: 100%;
+  "
+  onmouseover="this.style.background='linear-gradient(135deg, #007aff, #0051c7)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 15px rgba(0, 122, 255, 0.4)';"
+  onmouseout="this.style.background='linear-gradient(135deg, #4a90e2, #007aff)'; this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(0, 122, 255, 0.3)';"
+
+>submit</button>
+<div style="text-align:center; margin-top: 20px;">
+  <p style="font-size: 16px; color: #555;">
+    Already have an account?
+    <a href="" style="text-decoration:none;" >
+      Login
+    </a>
+  </p>
+</div>
+
+</form> 
+{% endblock content %}
